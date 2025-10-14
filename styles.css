@@ -10,6 +10,7 @@
   --muted:#334155;
   --card:#ffffff;
   --shadow:0 10px 30px rgba(40,49,147,0.12);
+  --header-h:64px; /* se actualiza via JS */
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,7 +48,7 @@ body{
 .main-nav{display:flex;align-items:center;gap:1rem}
 .nav-links{list-style:none;display:none;gap:1.4rem;align-items:center}
 .nav-links a{color:#fff;text-decoration:none;font-weight:600;opacity:.95;transition:color .2s ease,opacity .2s ease}
-.nav-links a:hover{color:#ffd54f;opacity:1}
+.nav-links a:hover,.nav-links a:focus-visible{color:#ffd54f;opacity:1;outline:none}
 
 /* Hamburger */
 .hamburger{width:44px;height:40px;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:transparent;cursor:pointer;border-radius:.5rem}
@@ -58,9 +59,9 @@ body{
 .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
 /* Menú móvil + overlay */
-.overlay{position:fixed;inset:0;background:rgba(2,6,23,.5);backdrop-filter:blur(2px)}
+.overlay{position:fixed;inset:0;background:rgba(2,6,23,.5);backdrop-filter:blur(2px);z-index:49}
 .mobile-menu{
-  position:fixed;top:64px;left:0;right:0;background:#fff;border-top:1px solid #e6ecfb;
+  position:fixed;top:var(--header-h);left:0;right:0;background:#fff;border-top:1px solid #e6ecfb;
   box-shadow:0 12px 24px rgba(0,0,0,.08);z-index:50;
 }
 .mobile-menu nav ul{list-style:none;padding:.5rem 1rem 1rem}
@@ -69,7 +70,7 @@ body{
 .mobile-menu nav a{display:block;padding:.95rem 0;text-decoration:none;color:var(--primary);font-weight:600}
 
 /* =========================
-   Hero (estilo Sora)
+   Hero
    ========================= */
 .hero{
   position:relative;color:#eaf2ff;
@@ -94,21 +95,28 @@ body{
 }
 .cta-button:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,191,174,.28)}
 .cta-button.alt{background:#0ea5b9}
-.hero-illustration{display:flex;justify-content:center}
+
+/* Ilustración hero (única, sin duplicados) */
+.hero-illustration{
+  display:flex;justify-content:center;align-items:center;padding:2rem;
+  background:linear-gradient(145deg,#111827,#1e293b);border-radius:1.5rem;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
 .device{
-  width:320px;height:210px;border-radius:18px;background:#0b1e4d;box-shadow:0 20px 40px rgba(0,0,0,.25), inset 0 0 0 4px #eaf2ff;
-  position:relative;display:grid;place-items:center
+  position:relative;max-width:300px;width:90%;aspect-ratio:3/4;
+  background:linear-gradient(145deg,#ffffff,#f3f4f6);border-radius:24px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);overflow:hidden;
+  display:flex;justify-content:center;align-items:center;
 }
-.bot-face{
-  width:150px;height:110px;background:#00bfae;border-radius:22px;position:relative;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06)
+.device-frame{
+  width:86%;height:86%;border-radius:16px;background:#0b1e4d;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 4px #eaf2ff;overflow:hidden;
 }
-.bot-face .eyes{position:absolute;left:0;right:0;top:34px;margin:0 auto;width:82px;height:12px;
-  background:
-    radial-gradient(circle at 10px 6px,#0b1e4d 6px,transparent 7px),
-    radial-gradient(circle at 72px 6px,#0b1e4d 6px,transparent 7px)}
-.bot-face .mouth{position:absolute;left:0;right:0;bottom:24px;margin:0 auto;width:48px;height:12px;background:#0b1e4d;border-radius:999px}
-.bot-face .antenna{position:absolute;top:-14px;left:0;right:0;margin:0 auto;width:6px;height:18px;background:#00bfae}
-.bot-face .antenna::after{content:'';position:absolute;top:-10px;left:-7px;width:20px;height:20px;border-radius:50%;background:#00bfae}
+.device-screen{
+  width:92%;height:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,0.2));
+  transition:transform .25s ease, opacity .25s ease
+}
+.device-screen:hover{transform:scale(1.05);opacity:.95}
 
 /* =========================
    Secciones genéricas
@@ -159,8 +167,6 @@ body{
 .chat-widget{margin:2rem auto 0;max-width:520px;min-height:140px;padding:1.4rem;display:grid;gap:1rem;align-items:center;justify-items:center}
 .placeholder-bot{display:grid;gap:.7rem;align-items:center;justify-items:center;color:#334155}
 .placeholder-bot svg{opacity:.9}
-.cta-link{color:#2e4bb1;text-decoration:none;font-weight:600}
-.cta-link:hover{text-decoration:underline}
 
 /* Contacto */
 .contacto{text-align:center}
@@ -193,49 +199,4 @@ body{
   .sector-list,.case-list,.testi-list{grid-template-columns:1fr}
   .sector-card{padding:1.2rem .9rem}
   .features-list{font-size:1rem}
-}
-
-.hero-illustration {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-}
-
-.device {
-  position: relative;
-  max-width: 300px;
-  width: 90%;
-  aspect-ratio: 3 / 4;
-  background: linear-gradient(145deg, #ffffff, #f3f4f6);
-  border-radius: 24px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-illustration {
-  background: linear-gradient(145deg, #111827, #1e293b);
-  border-radius: 1.5rem;
-  padding: 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-.device-screen {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(255,255,255,0.2));
-}
-
-
-
-.device-screen:hover {
-  transform: scale(1.05);
-  opacity: 0.95;
 }
