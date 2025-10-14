@@ -1,100 +1,294 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MultiBot Solutions</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <div class="container">
-      <div class="logo">
-        <span class="bot-emoji">🤖</span>
-        <span class="brand">MultiBot Solutions</span>
-      </div>
-      <nav>
-        <a href="#sectores">Sectores</a>
-        <a href="#caracteristicas">Características</a>
-        <a href="#demo">Demo</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MultiBot Solutions: ecosistema de chatbots (IA + humano) multisectorial. Proyecto universitario con enfoque profesional." />
+    <title>MultiBot Solutions – IA + humano</title>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <h1>🤖 Bienvenido a <span class="highlight">MultiBot Solutions</span></h1>
-          <p class="subtitle">Tu ecosistema de chatbots especializados para cada industria.</p>
-          <span class="cta-button disabled">Chatea aquí abajo ⬇️</span>
+    <!-- SEO / PWA -->
+    <meta name="theme-color" content="#283593" />
+    <link rel="canonical" href="https://multibotsolutions.co/" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="MultiBot Solutions" />
+    <meta property="og:title" content="MultiBot Solutions – IA + humano" />
+    <meta property="og:description" content="Ecosistema de chatbots multisectoriales con inteligencia artificial y apoyo humano." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://multibotsolutions.co/" />
+    <meta property="og:image" content="assets/og-image.png" />
+    <meta property="og:image:alt" content="MultiBot Solutions" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MultiBot Solutions – IA + humano" />
+    <meta name="twitter:description" content="Ecosistema de chatbots multisectoriales con inteligencia artificial y apoyo humano." />
+    <meta name="twitter:image" content="assets/og-image.png" />
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+  </head>
+  <body>
+    <!-- Accesibilidad: saltar a contenido -->
+    <a class="sr-only sr-only-focusable" href="#main">Saltar al contenido</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="container nav-wrap">
+        <a class="logo" href="#hero" aria-label="Ir al inicio">
+          <img
+            src="assets/logo.png"
+            alt="Logo MultiBot Solutions"
+            class="logo-mark"
+            width="28"
+            height="28"
+            loading="lazy"
+            decoding="async"
+            onerror="this.style.display='none'"
+          />
+          <span class="brand">MultiBot <span class="brand-accent">Solutions</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button
+            id="menuToggle"
+            class="hamburger"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Abrir menú"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-links">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#sectores">Sectores</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#casos">Casos de uso</a></li>
+            <li><a href="#testimonios">Opiniones</a></li>
+            <li><a href="#prueba">Demo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Overlay y Menú móvil -->
+      <div id="overlay" class="overlay" hidden aria-hidden="true"></div>
+      <div id="mobileMenu" class="mobile-menu" hidden>
+        <nav aria-label="Navegación móvil">
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#sectores">Sectores</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#casos">Casos de uso</a></li>
+            <li><a href="#testimonios">Opiniones</a></li>
+            <li><a href="#prueba">Demo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="bubble b1"></span>
+          <span class="bubble b2"></span>
+          <span class="bubble b3"></span>
         </div>
-        <div class="hero-illustration">
-          <img src="https://cdn.jsdelivr.net/gh/jvidesDev/multibot-solutions/assets/bot-illustration.svg" alt="Ilustración de chatbot" onerror="this.style.display='none'">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Asesoría híbrida</p>
+            <h1 id="hero-title">
+              Ecosistema de Chatbots Multisectoriales<br />
+              <span class="ia-humano">IA + humano</span>
+            </h1>
+            <p class="subtitle">
+              Optimizamos la interacción entre personas y organizaciones con asistentes conversacionales respaldados por inteligencia artificial y apoyo humano.
+            </p>
+            <div class="cta-group">
+              <a class="cta-button" href="#nosotros">Descubre más</a>
+              <a class="cta-button alt" href="#prueba">Probar demo</a>
+            </div>
+          </div>
+
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="logo-orb">
+              <img
+                src="assets/logo.png"
+                alt=""
+                class="logo-img"
+                width="600"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="sectores" class="sectores">
-      <div class="container">
-        <h2>🌐 Sectores Cubiertos</h2>
-        <div class="sector-list">
-          <div class="sector-card">
-            <span class="sector-emoji">📊</span>
-            <h3>Contabilidad</h3>
-            <p>Resuelve dudas contables y encuentra información financiera fácilmente.</p>
-          </div>
-          <div class="sector-card">
-            <span class="sector-emoji">🍴</span>
-            <h3>Gastronomía</h3>
-            <p>Asiste a restaurantes y chefs con reservas, menús y recomendaciones.</p>
-          </div>
-          <div class="sector-card">
-            <span class="sector-emoji">🚗</span>
-            <h3>Transporte</h3>
-            <p>Optimiza rutas y atiende consultas de logística y movilidad.</p>
-          </div>
-          <div class="sector-card">
-            <span class="sector-emoji">🛠️</span>
-            <h3>Validación de Vehículos</h3>
-            <p>Verifica documentos y realiza validaciones automáticas de vehículos.</p>
+      <!-- Nosotros -->
+      <section id="nosotros" class="nosotros section-pad" aria-labelledby="nosotros-title">
+        <div class="container">
+          <h2 id="nosotros-title" class="section-title">¿Quiénes Somos?</h2>
+          <div class="text-block">
+            <p>
+              MultiBot Solutions nace como un proyecto con visión empresarial. Buscamos acercar la inteligencia artificial a los negocios y personas, integrando chatbots especializados que optimicen la atención, reduzcan costos y mejoren la comunicación entre usuarios y organizaciones.
+            </p>
+            <p class="key-msg">
+              Creemos en una IA útil, ética y accesible para todos los sectores productivos.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="caracteristicas" class="features">
-      <div class="container">
-        <h2>⚡ Características</h2>
-        <ul class="features-list">
-          <li>Integración con <span class="highlight">IA</span> para respuestas inteligentes.</li>
-          <li>Conexión con <span class="highlight">WhatsApp</span> (opcional).</li>
-          <li>Chat en vivo incrustado como widget en tu web.</li>
-          <li>Interfaz moderna, rápida y adaptable.</li>
-        </ul>
-      </div>
-    </section>
+      <!-- Sectores -->
+      <section id="sectores" class="sectores section-alt" aria-labelledby="sectores-title">
+        <div class="container">
+          <h2 id="sectores-title" class="section-title">Sectores</h2>
+          <p class="section-lead">
+            Nuestros chatbots están diseñados para adaptarse a las necesidades de distintos sectores empresariales.
+          </p>
 
-    <section id="demo" class="demo">
-      <div class="container">
-        <h2>🎯 Prueba el Chatbot</h2>
-        <p>¡Interactúa con el chatbot usando el ícono de chat en la esquina inferior derecha!</p>
-        <div class="chat-widget">
-          <!-- El chat se abre automáticamente con el widget -->
+          <div class="sector-list">
+            <article class="sector-card" tabindex="0" aria-label="Contabilidad">
+              <span class="sector-emoji" aria-hidden="true">📊</span>
+              <h3>Contabilidad</h3>
+              <p>Asistencia contable automatizada para finanzas, impuestos y reportes.</p>
+            </article>
+
+            <article class="sector-card" tabindex="0" aria-label="Gastronomía">
+              <span class="sector-emoji" aria-hidden="true">🍴</span>
+              <h3>Gastronomía</h3>
+              <p>Reservas, menús y atención personalizada para restaurantes.</p>
+            </article>
+
+            <article class="sector-card" tabindex="0" aria-label="Transporte">
+              <span class="sector-emoji" aria-hidden="true">🚗</span>
+              <h3>Transporte</h3>
+              <p>Rastreo, soporte logístico y optimización de rutas con IA.</p>
+            </article>
+
+            <article class="sector-card" tabindex="0" aria-label="Validación vehicular">
+              <span class="sector-emoji" aria-hidden="true">🛠️</span>
+              <h3>Validación Vehicular</h3>
+              <p>Automatización de procesos de revisión y documentación vehicular.</p>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer>
-    <div class="container">
-      <p>&copy; 2025 MultiBot Solutions &middot; Proyecto universitario</p>
-    </div>
-  </footer>
-  <!-- Widget de chat en vivo -->
-  <script src="https://cdn.pulse.is/livechat/loader.js" data-live-chat-id="68d5d26c9b52081f4e0bdf59" async></script>
-</body>
+      <!-- Características -->
+      <section id="caracteristicas" class="features section-pad" aria-labelledby="caracteristicas-title">
+        <div class="container">
+          <h2 id="caracteristicas-title" class="section-title">Características Principales</h2>
+          <ul class="features-list">
+            <li><span class="emoji" aria-hidden="true">🤖</span> Integración con <span class="highlight">IA</span> para respuestas inteligentes.</li>
+            <li><span class="emoji" aria-hidden="true">👥</span> Acompañamiento humano para consultas complejas.</li>
+            <li><span class="emoji" aria-hidden="true">💬</span> Conexión con <span class="highlight">WhatsApp Business</span>.</li>
+            <li><span class="emoji" aria-hidden="true">🌎</span> Plataforma escalable y modular para múltiples sectores.</li>
+            <li><span class="emoji" aria-hidden="true">🧩</span> Interfaz intuitiva, adaptable y segura.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Casos de uso -->
+      <section id="casos" class="use-cases section-alt" aria-labelledby="casos-title">
+        <div class="container">
+          <h2 id="casos-title" class="section-title">Casos de Uso</h2>
+          <p class="section-lead">MultiBot Solutions puede adaptarse a distintos entornos empresariales:</p>
+
+          <div class="case-list">
+            <article class="case-card">
+              <h3>👩‍💼 Atención al Cliente</h3>
+              <p>Respuestas a FAQs, capturas de datos y derivación a agentes humanos en segundos.</p>
+            </article>
+
+            <article class="case-card">
+              <h3>💰 Asistencia Financiera</h3>
+              <p>Guías sobre cálculos, reportes y cumplimiento contable con trazabilidad.</p>
+            </article>
+
+            <article class="case-card">
+              <h3>🏥 Agendamiento y Triaje</h3>
+              <p>Pre-clasificación de consultas y coordinación de citas para servicios de salud.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Opiniones -->
+      <section id="testimonios" class="section-pad">
+        <div class="container">
+          <h2 class="section-title">Opiniones</h2>
+          <p class="section-lead">Lo que dicen nuestros usuarios:</p>
+          <div class="testi-list">
+            <article class="testi-card">
+              <p>“MultiBot Solutions me ayudó a automatizar la atención de mi cafetería. ¡Funciona excelente!”</p>
+              <p class="author">– Laura Gómez, Dueña de Café Nova ☕</p>
+            </article>
+            <article class="testi-card">
+              <p>“Una solución moderna y muy intuitiva. Ideal para equipos pequeños.”</p>
+              <p class="author">– Daniel Ruiz, Contador Público 💼</p>
+            </article>
+            <article class="testi-card">
+              <p>“El soporte humano marca la diferencia cuando el caso es complejo.”</p>
+              <p class="author">– Andrés P., Operaciones 🚚</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo -->
+      <section id="prueba" class="demo section-alt" aria-labelledby="demo-title">
+        <div class="container">
+          <h2 id="demo-title" class="section-title">Prueba el Chatbot</h2>
+          <div class="chat-widget glass">
+            <div class="placeholder-bot">
+              <img src="assets/bot-happy.svg" alt="" class="bot-svg-img" loading="lazy" decoding="async">
+              <span>Interactúa con el chatbot usando el botón flotante en la esquina inferior derecha.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section id="contacto" class="contacto section-pad" aria-labelledby="contacto-title">
+        <div class="container">
+          <h2 id="contacto-title" class="section-title">Contáctanos</h2>
+          <p class="section-lead">
+            ¿Deseas implementar un chatbot en tu negocio o conocer más sobre nuestras soluciones? Envíanos un mensaje y te asesoraremos sin compromiso.
+          </p>
+          <a class="cta-button gradient" href="mailto:contacto@multibotsolutions.co?subject=Consulta%20MultiBot%20Solutions&body=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20chatbots.">
+            Enviar correo ✉️
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <p>© 2025 MultiBot Solutions · Proyecto universitario</p>
+      </div>
+    </footer>
+
+    <!-- Interacciones -->
+    <script src="script.js" defer></script>
+
+    <!-- Widget de chat en vivo -->
+    <script src="https://cdn.pulse.is/livechat/loader.js" data-live-chat-id="68d5d26c9b52081f4e0bdf59" async></script>
+    <noscript>
+      <p style="text-align:center;padding:1rem">El chat en vivo requiere JavaScript habilitado.</p>
+    </noscript>
+  </body>
 </html>
