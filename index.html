@@ -5,17 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="MultiBot Solutions: ecosistema de chatbots (IA + humano) multisectorial. Proyecto universitario con enfoque profesional." />
     <title>MultiBot Solutions – IA + humano</title>
-
-    <!-- SEO / PWA -->
     <meta name="theme-color" content="#283593" />
-    <link rel="canonical" href="https://multibotsolutions.co/" />
+    <link rel="canonical" href="https://jvidesdev.github.io/multibot-solutions/" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="MultiBot Solutions" />
     <meta property="og:title" content="MultiBot Solutions – IA + humano" />
     <meta property="og:description" content="Ecosistema de chatbots multisectoriales con inteligencia artificial y apoyo humano." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://multibotsolutions.co/" />
+    <meta property="og:url" content="https://jvidesdev.github.io/multibot-solutions/" />
     <meta property="og:image" content="assets/og-image.png" />
     <meta property="og:image:alt" content="MultiBot Solutions" />
 
@@ -116,7 +114,7 @@
             </p>
             <div class="cta-group">
               <a class="cta-button" href="#nosotros">Descubre más</a>
-              <a class="cta-button alt" href="#prueba">Probar demo</a>
+              <a class="cta-button" href="#prueba">Probar</a>
             </div>
           </div>
 
@@ -195,7 +193,14 @@
           <ul class="features-list">
             <li><span class="emoji" aria-hidden="true">🤖</span> Integración con <span class="highlight">IA</span> para respuestas inteligentes.</li>
             <li><span class="emoji" aria-hidden="true">👥</span> Acompañamiento humano para consultas complejas.</li>
-            <li><span class="emoji" aria-hidden="true">💬</span> Conexión con <span class="highlight">WhatsApp Business</span>.</li>
+            <li>
+              <span class="emoji" aria-hidden="true">💬</span> Soporte multicanal: 
+              <a href="https://api.whatsapp.com/send/?phone=573002450717&text=Hola!&type=phone_number&app_absent=0"
+                 class="feature-link whatsapp" target="_blank" rel="noopener noreferrer"><b>WhatsApp</b></a>,
+              <a href="https://t.me/MultiBotSolutions_bot"
+                 class="feature-link telegram" target="_blank" rel="noopener noreferrer"><b>Telegram</b></a> y
+              <span class="highlight">Chat Web</span>.
+            </li>
             <li><span class="emoji" aria-hidden="true">🌎</span> Plataforma escalable y modular para múltiples sectores.</li>
             <li><span class="emoji" aria-hidden="true">🧩</span> Interfaz intuitiva, adaptable y segura.</li>
           </ul>
@@ -252,11 +257,26 @@
       <!-- Demo -->
       <section id="prueba" class="demo section-alt" aria-labelledby="demo-title">
         <div class="container">
-          <h2 id="demo-title" class="section-title">Prueba el Chatbot</h2>
+          <h2 id="demo-title" class="section-title">Prueba MultiBot Solutions</h2>
           <div class="chat-widget glass">
             <div class="placeholder-bot">
               <img src="assets/bot-happy.svg" alt="" class="bot-svg-img" loading="lazy" decoding="async">
-              <span>Interactúa con el chatbot usando el botón flotante en la esquina inferior derecha.</span>
+              <span>Accede desde tu canal favorito:</span>
+            </div>
+            <div class="demo-channels">
+              <a class="channel-btn telegram"
+                 href="https://t.me/MultiBotSolutions_bot" target="_blank" rel="noopener noreferrer">
+                <img src="assets/telegram.png" alt="" aria-hidden="true"> Telegram
+              </a>
+              <a class="channel-btn whatsapp"
+                 href="https://api.whatsapp.com/send/?phone=573002450717&text=Hola!&type=phone_number&app_absent=0"
+                 target="_blank" rel="noopener noreferrer">
+                <img src="assets/whatsapp.png" alt="" aria-hidden="true"> WhatsApp
+              </a>
+              <a class="channel-btn pulsechat"
+                 href="#" onclick="openPulseWidget(); return false;">
+                <img src="assets/bot-happy.svg" alt="" aria-hidden="true"> Chat Web
+              </a>
             </div>
           </div>
         </div>

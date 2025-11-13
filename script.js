@@ -90,3 +90,16 @@
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   }
 })();
+
+// Función global para abrir Pulse Chat desde el botón externo
+window.openPulseWidget = function() {
+  const spLiveChat = document.querySelector('sp-live-chat');
+  if (spLiveChat && spLiveChat.shadowRoot) {
+    const fabBtn = spLiveChat.shadowRoot.querySelector('main > div > button');
+    if (fabBtn) {
+      fabBtn.click();
+      return;
+    }
+  }
+  setTimeout(window.openPulseWidget, 400);
+};
