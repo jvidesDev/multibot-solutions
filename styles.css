@@ -48,7 +48,7 @@ body{
 .main-nav{display:flex;align-items:center;gap:1rem}
 .nav-links{list-style:none;display:none;gap:1.4rem;align-items:center}
 .nav-links a{color:#fff;text-decoration:none;font-weight:600;opacity:.95;transition:color .2s ease,opacity .2s ease}
-.nav-links a:hover,.nav-links a:focus-visible{color:#ffd54f;opacity:1;outline:none}
+.nav-links a:hover,.nav-links a:focus-visible{color:#8cd7e0;opacity:1;outline:none}
 
 /* Hamburger */
 .hamburger{width:44px;height:40px;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:transparent;cursor:pointer;border-radius:.5rem}
@@ -339,4 +339,53 @@ body{
     font-size: 1.1rem;
     width: 100%;
   }
+}
+
+.section-pad, .section-alt {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: all 0.78s cubic-bezier(.23,1.05,.58,1);
+  will-change: opacity,transform;
+}
+.section-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.nav-links a.active {
+  color: var(--accent) !important;
+  border-bottom: 2px solid var(--accent);
+  transition: border-color .2s, color .2s;
+}
+
+.section-card, .case-card, .testi-card {
+  opacity:0; transform:translateY(34px) scale(.98);
+  transition:all .8s cubic-bezier(.36,1.12,.64,1) .1s;
+}
+.card-visible { opacity:1; transform:none; }
+
+.attention {
+  animation: btn-pulse 1.2s cubic-bezier(.65,.05,.36,1) 2;
+  box-shadow: 0 0 0 6px rgba(0,191,174,0.19);
+}
+@keyframes btn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,191,174,0.26); }
+  70% { box-shadow: 0 0 0 18px rgba(0,191,174,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,191,174,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-pad, .section-alt, .section-card, .case-card, .testi-card,
+  .card-visible, .section-visible {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.sector-card:hover, .sector-card:focus-visible,
+.case-card:hover, .case-card:focus-visible,
+.testi-card:hover, .testi-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,191,174,.20);
+  background: #fbfdff;
+  transition: transform .18s, box-shadow .18s, background .18s;
 }

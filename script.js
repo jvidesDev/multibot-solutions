@@ -103,3 +103,73 @@ window.openPulseWidget = function() {
   }
   setTimeout(window.openPulseWidget, 400);
 };
+
+// --- Scroll suave anchors ---
+document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const targetId = this.getAttribute('href').slice(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Cierra el menú móvil si venía de ahí
+      if (window.innerWidth < 920) {
+        const closeMenuBtn = document.getElementById('menuToggle');
+        if (closeMenuBtn && closeMenuBtn.getAttribute('aria-expanded') === 'true') {
+          closeMenuBtn.click();
+        }
+      }
+    }
+  });
+});
+
+// --- Reveal sección moderna ---
+function revealSectionsOnScroll() {
+  document.querySelectorAll('.section-pad, .section-alt').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    const isVisible = rect.top < window.innerHeight - 80;
+    if (isVisible) {
+      el.classList.add('section-visible');
+    }
+  });
+}
+window.addEventListener('scroll', revealSectionsOnScroll, { passive:true });
+window.addEventListener('load', revealSectionsOnScroll);
+window.addEventListener('resize', revealSectionsOnScroll);
+
+// --- Scrollspy nav activo ---
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  let fromTop = window.scrollY + 95;
+  let current = "";
+  sections.forEach(section => {
+    if(section.offsetTop <= fromTop){
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === "#" + current);
+  });
+});
+
+function revealCardsOnScroll() {
+  document.querySelectorAll('.section-card, .case-card, .testi-card')
+    .forEach((card, i) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) {
+        setTimeout(() => card.classList.add('card-visible'), i * 110); // delay escalonado
+      }
+    });
+}
+window.addEventListener('scroll', revealCardsOnScroll, {passive:true});
+window.addEventListener('load', revealCardsOnScroll);
+
+// Llama la atención al botón del demo tras 3 segundos de scroll
+setTimeout(() => {
+  const demoBtn = document.querySelector('#prueba .cta-button, #prueba .channel-btn.pulsechat');
+  if (demoBtn) {
+    demoBtn.classList.add('attention');
+    setTimeout(() => demoBtn.classList.remove('attention'), 1700);
+  }
+}, 2500);
